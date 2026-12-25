@@ -54,7 +54,7 @@ app.get("/ola/:nome/:idade", (req, res)=>{
     let nome = req.params.nome
     let idade = req.params.idade
 
-    res.send(`Olá, ${nome}, você tem ${idade} anos.`)
+    res.type("text/plain").send(`Olá, ${nome}, você tem ${idade} anos.`)
 })
 
 
@@ -67,13 +67,13 @@ app.get('/rota3', (req, res)=>{
 
 app.get ("/cadastro", (req, res)=>{
 
-    res.send("Query params " + req.query['nome'])
+    res.type("text/plain").send("Query params " + req.query['nome'])
 })
 
 
 
 
-app.listen(8080, (err)=>{
+if (require.main === module) app.listen(Number(process.env.PORT || 8080), process.env.HOST || "127.0.0.1", (err)=>{
 
     if (err){
 
@@ -83,3 +83,4 @@ app.listen(8080, (err)=>{
         console.log("servidor online")
     }
 })
+module.exports = app;
