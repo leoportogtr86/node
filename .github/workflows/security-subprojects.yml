@@ -1,0 +1,27 @@
+name: Testes de subprojetos Node
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [upload-multer, socket-io]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            upload-multer
+            socket-io
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: ${{ matrix.project }}
+      - run: npm test
+        working-directory: ${{ matrix.project }}
