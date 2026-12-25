@@ -1,6 +1,6 @@
 console.log('hello world')
 
-let socket = io('http://localhost:3000/')
+let socket = io()
 
 socket.emit('mensagem', "Olá, estamos conectados")
 
@@ -15,8 +15,8 @@ socket.on('resposta', data => {
 
     let chat = document.getElementById('chat')
     let p = document.createElement('p')
-    console.log(data)
-    p.innerHTML = data.user + ' : ' + data.msg
+
+    p.textContent = data.user + ' : ' + data.msg
     chat.append(p)
 
 
@@ -34,8 +34,8 @@ btnEnviar.onclick = function() {
         user: user
     })
 
-    console.log(msg)
-    console.log(user)
+
+
 
 }
 
